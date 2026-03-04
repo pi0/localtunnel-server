@@ -1,2 +1,9 @@
 .git
 node_modules
+test
+src
+*.md
+.env
+.github
+tsconfig.json
+vitest.config.ts

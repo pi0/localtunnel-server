@@ -1,13 +1,18 @@
-FROM node:10.1.0-alpine
-
+FROM node:22-alpine AS build
+RUN corepack enable
 WORKDIR /app
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
+COPY src/ ./src/
+COPY tsconfig.json ./
+RUN pnpm build
 
-COPY package.json /app/
-COPY yarn.lock /app/
-
-RUN yarn install --production && yarn cache clean
-
-COPY . /app
-
-ENV NODE_ENV production
-ENTRYPOINT ["node", "-r", "esm", "./bin/server"]
+FROM node:22-alpine
+RUN corepack enable
+WORKDIR /app
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile --prod
+COPY --from=build /app/dist ./dist
+COPY bin/ ./bin/
+ENV NODE_ENV=production
+ENTRYPOINT ["node", "dist/cli.js"]

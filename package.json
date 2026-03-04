@@ -1,34 +1,53 @@
 {
-  "author": "Roman Shtylman <shtylman@gmail.com>",
   "name": "localtunnel-server",
+  "version": "0.0.9",
   "description": "expose localhost to the world",
-  "version": "0.0.8",
   "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/server.js",
+      "types": "./dist/server.d.ts"
+    }
+  },
+  "main": "./dist/server.js",
+  "types": "./dist/server.d.ts",
+  "bin": {
+    "localtunnel-server": "./bin/server.mjs"
+  },
+  "files": [
+    "dist",
+    "bin"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "repository": {
     "type": "git",
     "url": "git://github.com/localtunnel/server.git"
   },
+  "scripts": {
+    "build": "tsc",
+    "dev": "node --watch src/cli.ts",
+    "start": "node dist/cli.js",
+    "test": "vitest run"
+  },
   "dependencies": {
-    "book": "1.3.3",
-    "debug": "3.1.0",
-    "esm": "3.0.34",
-    "human-readable-ids": "1.0.3",
-    "koa": "2.5.1",
-    "koa-router": "7.4.0",
-    "localenv": "0.2.2",
-    "optimist": "0.6.1",
-    "pump": "3.0.0",
-    "tldjs": "2.3.1"
+    "@koa/router": "^13.1.0",
+    "debug": "^4.4.0",
+    "human-readable-ids": "^1.0.4",
+    "koa": "^2.15.3",
+    "tldjs": "^2.3.1"
   },
   "devDependencies": {
-    "mocha": "5.1.1",
-    "node-dev": "3.1.3",
-    "supertest": "3.1.0",
-    "ws": "5.1.1"
-  },
-  "scripts": {
-    "test": "mocha --check-leaks --require esm './**/*.test.js'",
-    "start": "./bin/server",
-    "dev": "node-dev bin/server --port 3000"
+    "@types/debug": "^4.1.12",
+    "@types/koa": "^2.15.0",
+    "@types/koa__router": "^12.0.4",
+    "@types/node": "^22.13.0",
+    "@types/tldjs": "^2.3.4",
+    "@types/ws": "^8.5.14",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5",
+    "ws": "^8.18.0"
   }
 }

@@ -1,6 +1,6 @@
 # localtunnel-server
 
-[![Build Status](https://travis-ci.org/localtunnel/server.svg?branch=master)](https://travis-ci.org/localtunnel/server)
+[![CI](https://github.com/localtunnel/server/actions/workflows/ci.yml/badge.svg)](https://github.com/localtunnel/server/actions/workflows/ci.yml)
 
 localtunnel exposes your localhost to the world for easy testing and sharing! No need to mess with DNS or deploy just to have others test out your changes.
 
@@ -18,13 +18,13 @@ The above are important as the client will ask the server for a subdomain under 
 #### setup
 
 ```shell
-# pick a place where the files will live
-git clone git://github.com/defunctzombie/localtunnel-server.git
+git clone git://github.com/localtunnel/server.git
 cd localtunnel-server
-npm install
+pnpm install
+pnpm build
 
 # server set to run on port 1234
-bin/server --port 1234
+node dist/cli.js --port 1234
 ```
 
 The localtunnel server is now running and waiting for client requests on port 1234. You will most likely want to set up a reverse proxy to listen on port 80 (or start localtunnel on port 80 directly).
@@ -47,7 +47,7 @@ If your server is acting as a reverse proxy (i.e. nginx) and is able to listen o
 
 ### POST /api/tunnels
 
-Create a new tunnel. A LocalTunnel client posts to this enpoint to request a new tunnel with a specific name or a randomly assigned name.
+Create a new tunnel. A LocalTunnel client posts to this endpoint to request a new tunnel with a specific name or a randomly assigned name.
 
 ### GET /api/status
 
@@ -66,5 +66,5 @@ docker run -d \
     --restart always \
     --name localtunnel \
     --net host \
-    defunctzombie/localtunnel-server:latest --port 3000
+    localtunnel-server --port 3000
 ```
