@@ -1,0 +1,9 @@
+services:
+  localtunnel:
+    build: .
+    ports:
+      - "80:3000"
+    environment:
+      - DEBUG=*
+    command: ["--port", "3000", "--domain", "localhost"]
+    restart: unless-stopped
